@@ -28,7 +28,7 @@ export default function ContactPage() {
           </Link>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">Contact us</p>
               <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">We’d love to hear from you</h1>
               <p className="mt-4 text-lg text-dim">
@@ -45,7 +45,7 @@ export default function ContactPage() {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-xs font-bold uppercase tracking-wider text-muted">Email</span>
-                    <span className="block truncate font-bold">{SITE.supportEmail}</span>
+                    <span className="block wrap-anywhere font-bold">{SITE.supportEmail}</span>
                   </span>
                 </a>
                 <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-surface p-4">

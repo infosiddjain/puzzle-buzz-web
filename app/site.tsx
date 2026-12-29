@@ -1,16 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  mdiBriefcaseAccount,
+  mdiFacebook,
+  mdiGithub,
+  mdiGooglePlay,
+  mdiInstagram,
+  mdiLinkedin,
+} from "@mdi/js";
+import Icon from "./Icon";
 
 export const SITE = {
-  supportEmail: "infosiddjain@gmail.com",
-  policyUpdated: "September 25, 2026",
+  supportEmail: "siddharthgauri.apps@outlook.com",
+  policyUpdated: "December 29, 2026",
   developer: "Siddharth Jain",
-  developerUrl: "https://portfolio-five-brown-mafnjkhjpf.vercel.app/",
-  developerGithub: "https://github.com/infosiddjain",
-  developerLinkedin: "https://www.linkedin.com/in/infosiddjain/",
+  developerUrl: "https://sidd-jain-portfolio.vercel.app/",
+  playStore: "https://play.google.com/store/apps/details?id=com.puzzlebuzz",
+  moreApps: "https://play.google.com/store/apps/developer?id=Siddharth+Gauri",
 };
 
+const X_LOGO =
+  "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z";
+
+export const SOCIAL_LINKS = [
+  { label: "Portfolio", icon: mdiBriefcaseAccount, url: SITE.developerUrl },
+  { label: "GitHub", icon: mdiGithub, url: "https://github.com/infosiddjain" },
+  { label: "LinkedIn", icon: mdiLinkedin, url: "https://www.linkedin.com/in/infosiddjain/" },
+  { label: "X", icon: X_LOGO, url: "https://x.com/infosiddjain" },
+  { label: "Instagram", icon: mdiInstagram, url: "https://www.instagram.com/infosiddjain/" },
+  { label: "Facebook", icon: mdiFacebook, url: "https://www.facebook.com/infosiddjain" },
+  { label: "More apps", icon: mdiGooglePlay, url: SITE.moreApps },
+];
+
 const NAV = [
+  { href: "/daily", label: "Today’s puzzle" },
   { href: "/#games", label: "Games" },
   { href: "/#how", label: "How to play" },
   { href: "/#about", label: "About" },
@@ -40,10 +63,10 @@ export function SiteHeader() {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href="/daily"
             className="rounded-full bg-gradient-to-r from-[#7C3AED] to-[#C026D3] px-4 py-2 text-sm font-extrabold md:hidden"
           >
-            Contact
+            Today’s puzzle
           </Link>
         </nav>
       </header>
@@ -77,6 +100,27 @@ export function SiteFooter() {
               <Link href={n.href} className="hover:text-white">
                 {n.label}
               </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted sm:flex-row sm:px-6">
+        <a href={`mailto:${SITE.supportEmail}`} className="font-bold text-dim hover:text-white">
+          {SITE.supportEmail}
+        </a>
+        <ul className="flex flex-wrap justify-center sm:gap-1">
+          {SOCIAL_LINKS.map(l => (
+            <li key={l.label}>
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={l.label}
+                title={l.label}
+                className="flex h-11 w-10 items-center justify-center rounded-xl text-dim sm:w-11 transition hover:bg-white/5 hover:text-white"
+              >
+                <Icon path={l.icon} className="h-5 w-5" />
+              </a>
             </li>
           ))}
         </ul>

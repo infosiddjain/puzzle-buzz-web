@@ -11,33 +11,47 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   {
-    title: "1. Information we store",
-    body: "To save your progress, Puzzle Buzz keeps the following on your device only:",
+    title: "1. What the app stores",
+    body: "To save your progress, the Puzzle Buzz app keeps the following on your device only:",
     bullets: [
       "Your chosen player name and avatar",
       "Coins, XP, level, stars and achievements",
       "Game statistics such as games played and accuracy",
-      "Your settings and favourite puzzle types",
+      "Your Daily Buzz history and the questions in your Memory Vault",
+      "Your settings, reminder time and favourite puzzle types",
+      "How many times you have opened the app, when you first opened it, and when it last had an error, used only to decide when to show Google Play’s rating card",
     ],
   },
   {
     title: "2. What we don’t collect",
-    body: "We do not collect, upload or sell personal data. The app has no user accounts, no advertising SDKs and no analytics or tracking tools. We never access your contacts, location, camera or photos.",
+    body: "The app does not send your personal data to us or sell it. It has no user accounts, no advertising SDKs and no analytics or tracking tools. It never accesses your contacts, location, camera or photos.",
   },
   {
-    title: "3. When you contact us",
-    body: "The contact form opens your own email app with your message pre-filled. Nothing is sent until you choose to send it. We only use your email address to reply to you and never add it to mailing lists.",
+    title: "3. Notifications",
+    body: "The app’s daily question is off until you turn it on. It is created and scheduled on your phone, with no push service involved. You can turn it off in Profile or in your phone’s settings.",
   },
   {
-    title: "4. Children’s privacy",
-    body: "Puzzle Buzz is suitable for all ages. Because we don’t collect personal information, no personal data from children is gathered through the app.",
+    title: "4. Ratings, sharing and links",
+    body: "The app may show Google Play’s own rating card. Anything you enter there goes to Google under Google’s privacy policy. The app isn’t told whether you rated it or what you wrote. Links to Google Play, our website and social media pages open outside the app, where those services’ own privacy policies apply. Sharing opens your phone’s share sheet; we aren’t told who you share with.",
   },
   {
-    title: "5. Your control",
+    title: "5. This website",
+    body: "This site sets no cookies and uses no analytics. Today’s puzzle saves your streak in your own browser; clearing your browser data removes it. Our hosting provider, Vercel, processes technical data such as IP addresses to deliver the site and keep it secure.",
+  },
+  {
+    title: "6. When you contact us",
+    body: "If you send the contact form, your name, email address, topic and message go over an encrypted connection to the form service that delivers them to us. We use them only to reply, and never add you to a mailing list. Email us to have your message deleted.",
+  },
+  {
+    title: "7. Children’s privacy",
+    body: "Puzzle Buzz is suitable for all ages, and playing it sends us no personal information. Children should ask a parent before using the contact form.",
+  },
+  {
+    title: "8. Your control",
     body: "You can erase your saved progress at any time from Profile › Reset progress. Uninstalling the app also removes all data stored by it.",
   },
   {
-    title: "6. Changes to this policy",
+    title: "9. Changes to this policy",
     body: "If we update this policy, we will change the date at the top of this page. Significant changes will be highlighted inside the app.",
   },
 ];
@@ -82,7 +96,7 @@ export default function PrivacyPage() {
               </section>
             ))}
             <section className="rounded-3xl border border-white/10 bg-surface p-6">
-              <h2 className="text-lg font-extrabold">7. Contact</h2>
+              <h2 className="text-lg font-extrabold">10. Contact</h2>
               <p className="mt-2 text-dim">
                 Questions about privacy? Email us at{" "}
                 <a href={`mailto:${SITE.supportEmail}`} className="font-bold text-gold">

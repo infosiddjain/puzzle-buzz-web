@@ -7,6 +7,7 @@ import {
   mdiBank,
   mdiBrain,
   mdiCalculatorVariant,
+  mdiCalendarStar,
   mdiCards,
   mdiChartTimelineVariant,
   mdiCircleMultiple,
@@ -15,11 +16,12 @@ import {
   mdiEmoticonHappy,
   mdiFire,
   mdiFlask,
+  mdiHeadLightbulb,
   mdiHeadQuestion,
   mdiHeart,
   mdiLightbulbOn,
   mdiLock,
-  mdiOpenInNew,
+  mdiGooglePlay,
   mdiPuzzle,
   mdiRocketLaunch,
   mdiSchool,
@@ -28,28 +30,28 @@ import {
   mdiTarget,
 } from "@mdi/js";
 import Icon from "./Icon";
-import { SITE, SiteFooter, SiteHeader } from "./site";
+import { SITE, SOCIAL_LINKS, SiteFooter, SiteHeader } from "./site";
 
 const CATEGORIES = [
-  { icon: mdiHeadQuestion, title: "Riddles", subtitle: "Think outside the box", from: "#8B5CF6", to: "#6366F1",
+  { icon: mdiHeadQuestion, title: "Riddles", subtitle: "Think outside the box", from: "#8B5CF6", to: "#6366F1", tint: "#a78bfa",
     text: "Classic brain teasers that twist words and meaning. The obvious answer is rarely the right one." },
-  { icon: mdiBrain, title: "Logic Lab", subtitle: "Deduce like a detective", from: "#EC4899", to: "#F43F5E",
+  { icon: mdiBrain, title: "Logic Lab", subtitle: "Deduce like a detective", from: "#EC4899", to: "#F43F5E", tint: "#f472b6",
     text: "Puzzles of reasoning, deduction and lateral thinking. Every clue matters." },
-  { icon: mdiCalculatorVariant, title: "Math Mania", subtitle: "Fast mental arithmetic", from: "#F59E0B", to: "#EF4444",
+  { icon: mdiCalculatorVariant, title: "Math Mania", subtitle: "Fast mental arithmetic", from: "#F59E0B", to: "#EF4444", tint: "#fbbf24",
     text: "Endless freshly generated sums. Sharpen your mental maths and beat the clock." },
-  { icon: mdiChartTimelineVariant, title: "Number Patterns", subtitle: "Find what comes next", from: "#10B981", to: "#0D9488",
+  { icon: mdiChartTimelineVariant, title: "Number Patterns", subtitle: "Find what comes next", from: "#10B981", to: "#0D9488", tint: "#34d399",
     text: "Spot the hidden rule behind each sequence, from famous maths to nature." },
-  { icon: mdiAlphabeticalVariant, title: "Word Scramble", subtitle: "Unjumble the letters", from: "#06B6D4", to: "#3B82F6",
+  { icon: mdiAlphabeticalVariant, title: "Word Scramble", subtitle: "Unjumble the letters", from: "#06B6D4", to: "#3B82F6", tint: "#22d3ee",
     text: "Use the clue, tap the tiles in order and rebuild the hidden word." },
-  { icon: mdiCards, title: "Memory Match", subtitle: "Flip and find pairs", from: "#F97316", to: "#DB2777",
+  { icon: mdiCards, title: "Memory Match", subtitle: "Flip and find pairs", from: "#F97316", to: "#DB2777", tint: "#fb923c",
     text: "Match the pairs in as few moves as possible. A workout for your memory." },
-  { icon: mdiEarth, title: "General Knowledge", subtitle: "The world in questions", from: "#3B82F6", to: "#8B5CF6",
+  { icon: mdiEarth, title: "General Knowledge", subtitle: "The world in questions", from: "#3B82F6", to: "#8B5CF6", tint: "#60a5fa",
     text: "Geography, culture and everyday wonders — a surprising fact with every answer." },
-  { icon: mdiFlask, title: "Science Lab", subtitle: "How the world works", from: "#14B8A6", to: "#22C55E",
+  { icon: mdiFlask, title: "Science Lab", subtitle: "How the world works", from: "#14B8A6", to: "#22C55E", tint: "#2dd4bf",
     text: "Biology, chemistry and physics made fun." },
-  { icon: mdiBank, title: "History Hunt", subtitle: "Travel through time", from: "#EAB308", to: "#EA580C",
+  { icon: mdiBank, title: "History Hunt", subtitle: "Travel through time", from: "#EAB308", to: "#EA580C", tint: "#facc15",
     text: "Ancient wonders, great inventions and the people who shaped our world." },
-  { icon: mdiRocketLaunch, title: "Space Explorer", subtitle: "Planets, stars & beyond", from: "#6366F1", to: "#0EA5E9",
+  { icon: mdiRocketLaunch, title: "Space Explorer", subtitle: "Planets, stars & beyond", from: "#6366F1", to: "#0EA5E9", tint: "#818cf8",
     text: "Blast off through the solar system and discover the record-breakers of the universe." },
 ];
 
@@ -71,6 +73,7 @@ const REWARDS = [
   ["Correct answer", "10–20"],
   ["Streak bonus (3+ in a row)", "up to +10"],
   ["Perfect round", "+50"],
+  ["Daily Buzz", "20–70"],
   ["Daily reward", "20–200"],
   ["Achievements", "25–150"],
 ];
@@ -126,17 +129,20 @@ export default function Home() {
                 memory — and learn a real-world fact with every answer.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-                <a
-                  href="#games"
+                <Link
+                  href="/daily"
                   className="rounded-full bg-gradient-to-r from-[#7C3AED] to-[#C026D3] px-7 py-3.5 text-lg font-extrabold shadow-lg shadow-primary/30 transition hover:brightness-110"
                 >
-                  Explore the games
-                </a>
+                  Play today’s puzzle
+                </Link>
                 <a
-                  href="#how"
-                  className="rounded-full border border-white/15 px-7 py-3.5 text-lg font-extrabold transition hover:bg-white/5"
+                  href={SITE.playStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-3.5 text-lg font-extrabold transition hover:bg-white/5"
                 >
-                  How it works
+                  <Icon path={mdiGooglePlay} className="h-5 w-5" />
+                  Get the app
                 </a>
               </div>
             </div>
@@ -187,7 +193,7 @@ export default function Home() {
                     <Icon path={c.icon} className="h-8 w-8" />
                   </div>
                   <h3 className="mt-4 text-xl font-extrabold">{c.title}</h3>
-                  <p className="text-sm font-bold" style={{ color: c.from }}>
+                  <p className="text-sm font-bold" style={{ color: c.tint }}>
                     {c.subtitle}
                   </p>
                   <p className="mt-2 text-dim">{c.text}</p>
@@ -197,8 +203,37 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Daily */}
+        <section id="daily" className="py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 className="max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">A few good minutes, every day</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-2">
+              <div>
+                <h3 className="flex items-center gap-3 text-xl font-extrabold">
+                  <Icon path={mdiCalendarStar} className="h-7 w-7 text-gold" />
+                  Daily Buzz
+                </h3>
+                <p className="mt-3 text-lg text-dim">
+                  Five fresh questions in the app each day, with no timer. Ask for a reminder and it brings you a
+                  real question, once a day, never on a day you’ve already played.
+                </p>
+              </div>
+              <div>
+                <h3 className="flex items-center gap-3 text-xl font-extrabold">
+                  <Icon path={mdiHeadLightbulb} className="h-7 w-7 text-cyan" />
+                  Memory Vault
+                </h3>
+                <p className="mt-3 text-lg text-dim">
+                  Miss a question and the app saves it. It comes back after 1, 3, 7 and 16 days until you know it,
+                  so what you learn stays learned.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* How to play */}
-        <section id="how" className="py-20 sm:py-24">
+        <section id="how" className="bg-bg-alt py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeading eyebrow="How to play" title="Quick rounds, big rewards" />
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -207,7 +242,7 @@ export default function Home() {
                 <ol className="mt-5 space-y-4">
                   {STEPS.map((s, i) => (
                     <li key={s} className="flex gap-4">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 font-black text-primary">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 font-black text-[#b69cff]">
                         {i + 1}
                       </span>
                       <span className="pt-1 text-dim">{s}</span>
@@ -246,7 +281,7 @@ export default function Home() {
         </section>
 
         {/* About */}
-        <section id="about" className="bg-bg-alt py-20 sm:py-24">
+        <section id="about" className="py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeading
               eyebrow="About us"
@@ -293,7 +328,7 @@ export default function Home() {
         </section>
 
         {/* Developer */}
-        <section id="developer" className="py-20 sm:py-24">
+        <section id="developer" className="bg-bg-alt py-20 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <SectionHeading eyebrow="Meet the developer" title="Built by Siddharth Jain" />
             <div className="mt-12 flex flex-col items-center gap-8 rounded-3xl border border-white/10 bg-surface p-6 text-center sm:p-10 md:flex-row md:text-left">
@@ -316,20 +351,16 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
-                  {[
-                    ["Portfolio", SITE.developerUrl],
-                    ["GitHub", SITE.developerGithub],
-                    ["LinkedIn", SITE.developerLinkedin],
-                  ].map(([label, href]) => (
+                  {SOCIAL_LINKS.map(l => (
                     <a
-                      key={label}
-                      href={href}
+                      key={l.label}
+                      href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2 text-sm font-extrabold transition hover:bg-white/5"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 py-2 text-sm font-extrabold transition hover:bg-white/5"
                     >
-                      {label}
-                      <Icon path={mdiOpenInNew} className="h-4 w-4" />
+                      <Icon path={l.icon} className="h-4 w-4" />
+                      {l.label}
                     </a>
                   ))}
                 </div>
@@ -339,7 +370,7 @@ export default function Home() {
         </section>
 
         {/* Contact CTA */}
-        <section id="contact" className="bg-bg-alt py-20 sm:py-24">
+        <section id="contact" className="py-20 sm:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
             <div className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-surface p-8 text-center sm:p-10 md:flex-row md:text-left">
               <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#C026D3]">
